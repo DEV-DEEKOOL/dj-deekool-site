@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DJ Deekool Da Vibeman</title>
+<meta name="claude:search" content="A landing page for DJ Deekool Da Vibeman with services, event information and a booking request form. Visitors pick a vibe, fill in event details and get a ready-to-send booking message. Clean, playful style with a spinning record.">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<section class="hero">
+<div>
+<h1 aria-label="DJ Deekool Da Vibeman">DJ Deek<span class="o" aria-hidden="true"></span><span class="o" aria-hidden="true"></span>l<br>Da Vibeman</h1>
+<p>You bring the people. Deekool brings the vibe, for weddings, parties and work events.</p>
+<a class="btn" href="#book">Book your date</a>
+</div>
+<div><div class="record" role="img" aria-label="Spinning vinyl record"></div></div>
+</section>
+<section>
+<h2>What Deekool plays for</h2>
+<div class="grid">
+<div><h3>Club nights</h3><p>Peak-time sets that read the room and keep the floor moving.</p></div>
+<div><h3>Weddings</h3><p>From the first dance to the last song, with your must-plays and do-not-plays respected.</p></div>
+<div><h3>Private parties</h3><p>Birthdays, anniversaries and house parties that need a full dance floor.</p></div>
+<div><h3>Corporate events</h3><p>Easy background sound for mingling, then a lift when it’s time to celebrate.</p></div>
+</div>
+</section>
+<section>
+<h2>Good to know</h2>
+<div class="grid">
+<div><h3>How booking works</h3><p>Send a request, agree the details and price, then confirm your date.</p></div>
+<div><h3>Music requests</h3><p>Share your favourite songs ahead of time, and the ones you never want to hear.</p></div>
+<div><h3>Venue needs</h3><p>A sturdy table, a power outlet and cover from rain if you’re outdoors.</p></div>
+</div>
+</section>
+<section id="book">
+<h2>Book your date</h2>
+<p>Pick a vibe, add your details, and get a message ready to send.</p>
+<div class="vibes" role="group" aria-label="Vibe">
+<button type="button" aria-pressed="true"><i class="fa-solid fa-fire" aria-hidden="true"></i> Dance floor fire</button>
+<button type="button" aria-pressed="false"><i class="fa-solid fa-martini-glass" aria-hidden="true"></i> Smooth and chill</button>
+<button type="button" aria-pressed="false"><i class="fa-solid fa-record-vinyl" aria-hidden="true"></i> Old school throwbacks</button>
+<button type="button" aria-pressed="false"><i class="fa-solid fa-shuffle" aria-hidden="true"></i> Mix it up</button>
+</div>
+<form id="f" class="grid">
+<label>Your name<input name="name" required></label>
+<label>Email or phone<input name="contact" required></label>
+<label>Event date<input name="date" type="date" required></label>
+<label>Event type<select name="type"><option>Club night</option><option>Wedding</option><option>Private party</option><option>Corporate event</option><option>Something else</option></select></label>
+<label class="wide">Venue, timing and song wishes<textarea name="notes" rows="3"></textarea></label>
+<div class="wide"><button class="btn"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send booking on WhatsApp</button></div>
+</form>
+<div id="result" hidden>
+<div id="out"></div>
+<p><a class="btn" id="wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Open WhatsApp</a> <button type="button" class="btn" id="copy">Copy message</button></p>
+<p id="status" role="status"></p>
+</div>
+</section>
+<section>
+<h2>Connect with Deekool</h2>
+<p id="social"></p>
+</section>
+<footer>DJ Deekool Da Vibeman</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+/* DJ Deekool Da Vibeman */
+
+/* 1. Colours and base */
+:root{
+  color-scheme:dark;
+  --bg:#080d1c; --card:#121a33; --ink:#f3f6ff; --mute:#a9b6d3; --line:#273659;
+  --accent:#6ab0ff; --pop:#2ee6ff; --gold:#f2b93b; --on:#06101f;
+  --script:'Kaushan Script',cursive; --body:Figtree,system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; min-height:100vh; color:var(--ink); font:17px/1.6 var(--body);
+  background:
+    radial-gradient(ellipse at 0 0,#1d3f8f99,transparent 55%),
+    radial-gradient(ellipse at 100% 20%,#0b5e7f88,transparent 50%),
+    radial-gradient(ellipse at 30% 100%,#27276f88,transparent 55%),
+    var(--bg) fixed;
+}
+main{max-width:960px;margin:auto;padding:0 20px}
+
+/* 2. Type */
+h1,h2,h3{margin:0 0 12px;font-family:var(--script);font-weight:400;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2.8rem,9vw,5.2rem)}
+h2{font-size:clamp(2rem,5vw,2.6rem)}
+h3{font-size:1.35rem;color:var(--pop)}
+p{margin:0 0 16px}
+
+/* 3. Sections and header */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.hero{display:flex;flex-wrap:wrap;gap:40px 32px;align-items:center;border:0}
+.hero>div:first-child{flex:1 1 320px}
+.hero h1{text-shadow:0 0 12px #3b82f6,0 0 36px #3b82f688}
+.hero::after{
+  content:""; flex-basis:100%; height:70px; transform-origin:bottom;
+  background:linear-gradient(0deg,var(--accent),var(--pop));
+  -webkit-mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 14px);
+  mask:repeating-linear-gradient(90deg,#000 0 8px,transparent 8px 14px);
+  clip-path:polygon(0 100%,0 60%,8% 20%,16% 70%,25% 0,34% 55%,43% 30%,52% 80%,61% 10%,70% 50%,79% 25%,88% 75%,100% 35%,100% 100%);
+  animation:beat .9s ease-in-out infinite alternate;
+}
+
+/* 4. Records */
+.record{
+  --d:min(280px,62vw); position:relative; width:var(--d); aspect-ratio:1; margin:auto; border-radius:50%;
+  box-shadow:0 0 0 3px var(--accent),0 0 50px var(--accent),0 0 100px #2ee6ff66;
+  background:
+    radial-gradient(circle,#f7f2ff 0 2.5%,#8a5a12 3% 4%,#ffe7a3 5%,var(--gold) 28%,#8a5a12 29% 30%,#ffe7a3 30.5% 31%,transparent 31.5%),
+    repeating-radial-gradient(circle,#111022 0 4px,#29274a 5px 6px);
+  animation:spin 6s linear infinite;
+}
+.record::before,.record::after{position:absolute;left:0;width:100%;white-space:nowrap;text-align:center;color:#2a0f3d;line-height:1;font-family:var(--script)}
+.record::after{content:"Deekool";top:36%;font-size:calc(var(--d) * .095)}
+.record::before{content:"Da Vibeman";top:57%;font-size:calc(var(--d) * .055)}
+.o{
+  display:inline-block; width:.6em; height:.6em; margin:0 .03em; border-radius:50%;
+  box-shadow:0 0 0 2px var(--accent),0 0 16px var(--accent);
+  background:
+    radial-gradient(circle,#16041f 0 7%,var(--gold) 8% 27%,transparent 29%),
+    conic-gradient(transparent 0 40deg,#fff7 60deg,transparent 80deg 220deg,#fff7 240deg,transparent 260deg),
+    repeating-radial-gradient(circle,#111022 0 2px,#3b3864 3px 4px);
+  animation:spin 2.5s linear infinite;
+}
+
+/* 5. Layout and cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px}
+section:not(.hero):not(#book) .grid>div{padding:20px;border:1px solid var(--line);border-radius:16px;background:#121a33d9}
+.grid>div>p{margin:0}
+
+/* 6. Buttons */
+.btn,.vibes button{
+  border-radius:99px; cursor:pointer;
+  transition:transform .15s,box-shadow .15s,border-color .15s;
+}
+.btn{
+  display:inline-block; padding:12px 24px; border:0; text-decoration:none;
+  font:600 1rem var(--body); color:var(--on);
+  background:linear-gradient(135deg,var(--accent),var(--pop));
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #2ee6ff55}
+.btn:active,.vibes button:active{transform:translateY(0)}
+.vibes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.vibes button{padding:10px 18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.vibes button:hover{border-color:var(--pop);transform:translateY(-2px)}
+.vibes button[aria-pressed="true"]{background:var(--pop);border-color:var(--pop);color:var(--on);font-weight:600;box-shadow:0 0 18px #2ee6ff66}
+
+/* 7. Booking form */
+label{display:block;font-weight:600}
+input,select,textarea{
+  width:100%; margin-top:6px; padding:12px 14px; font:inherit; font-weight:400;
+  color:var(--ink); background:var(--card); border:2px solid var(--line); border-radius:12px;
+}
+input:hover,select:hover,textarea:hover{border-color:#3d5590}
+textarea{resize:vertical}
+.wide{grid-column:1/-1}
+#out{margin:24px 0 16px;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-left:5px solid var(--pop);border-radius:12px}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+footer{padding:32px 0;border-top:1px solid var(--line);text-align:center;color:var(--mute)}
+[hidden]{display:none!important}
+
+/* 8. Controller background */
+section:nth-of-type(2){padding-inline:20px;border-radius:20px;background:linear-gradient(#080d1cb8,#080d1cb8),url("images/pioneer-flx10.png") center/cover no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 360'%3E%3Crect x='6' y='6' width='788' height='348' rx='24' fill='%23182240' stroke='%236ab0ff' stroke-width='4'/%3E%3Cg fill='%23080d1c' stroke='%232ee6ff' stroke-width='6'%3E%3Ccircle cx='160' cy='145' r='110'/%3E%3Ccircle cx='640' cy='145' r='110'/%3E%3C/g%3E%3Cg fill='none' stroke='%236ab0ff' stroke-width='3'%3E%3Ccircle cx='160' cy='145' r='80'/%3E%3Ccircle cx='640' cy='145' r='80'/%3E%3Cpath d='M350 150v130M400 150v130M450 150v130M330 320h140'/%3E%3C/g%3E%3Cg fill='%23f2b93b'%3E%3Ccircle cx='160' cy='145' r='24'/%3E%3Ccircle cx='640' cy='145' r='24'/%3E%3Cpath d='M332 210h36v16h-36zM382 180h36v16h-36zM432 240h36v16h-36zM382 312h36v16h-36z'/%3E%3C/g%3E%3Cg fill='%232ee6ff'%3E%3Ccircle cx='350' cy='60' r='18'/%3E%3Ccircle cx='400' cy='60' r='18'/%3E%3Ccircle cx='450' cy='60' r='18'/%3E%3Ccircle cx='350' cy='110' r='18'/%3E%3Ccircle cx='400' cy='110' r='18'/%3E%3Ccircle cx='450' cy='110' r='18'/%3E%3Cpath d='M55 285h45v40H55zM112 285h45v40h-45zM169 285h45v40h-45zM226 285h45v40h-45zM529 285h45v40h-45zM586 285h45v40h-45zM643 285h45v40h-45zM700 285h45v40h-45z'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+
+/* 9. Motion */
+@keyframes beat{to{transform:scaleY(.45)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero::after,.record,.o{animation:none}
+  .btn,.vibes button{transition:none}
+}
+
+/* 10. Tablets */
+.btn,.vibes button{min-height:48px;touch-action:manipulation}
+@media (min-width:601px) and (max-width:1024px){
+  main{padding:0 28px}
+  section:nth-of-type(2) .grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* 11. Phones */
+@media (max-width:600px){
+  main{padding:0 16px}
+  section{padding:40px 0}
+  .hero{gap:28px;text-align:center}
+  .hero>div{flex-basis:100%}
+  .hero::after{height:48px}
+  .grid{grid-template-columns:1fr}
+  .btn{width:100%;text-align:center}
+  .vibes{display:grid;grid-template-columns:1fr 1fr}
+  .vibes button{padding:8px 10px;line-height:1.3}
+  #social{display:grid;gap:10px}
+  #social a{margin:0!important}
+}
+
+/* Transparent boxes over the controller */
+section:nth-of-type(2):not(#book) .grid>div{background:transparent;text-shadow:0 1px 4px #000}
+
+/* 12. Small screen alignment */
+.name{white-space:nowrap}
+.hero h1{font-size:clamp(2rem,11vw,5.2rem)}
+.hero>div{min-width:0}
+@media (max-width:900px){
+.hero>div:last-child{flex:1 1 280px}
+.grid>*{min-width:0}
+input,select,textarea{display:block;min-width:0;max-width:100%}
+input[type="date"]{-webkit-appearance:none;appearance:none;min-height:52px}
+section:not(.hero){padding-inline:20px}
+.hero{padding-inline:20px}
+}
+@media (max-width:600px){main{padding:0 8px}section:not(.hero),.hero{padding-inline:12px}}
+@media (max-width:900px){.hero.hero>div{flex:1 1 100%;text-align:center}.hero::after{height:56px}}
+
+/* 13. Fit every screen */
+.hero.hero h1{font-size:clamp(1.2rem,10vw,5.2rem);white-space:nowrap}
+h2,h3,p,label,#out{overflow-wrap:anywhere}
+h2{font-size:clamp(1.4rem,8vw,2.6rem)}
+.btn{max-width:100%}
+main{overflow-x:clip}
+@media (max-width:360px){.vibes{grid-template-columns:1fr}.btn{padding:10px 12px}section:nth-of-type(2) .grid>div{padding:12px}}
